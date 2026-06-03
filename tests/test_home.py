@@ -1,7 +1,9 @@
 from playwright.sync_api import sync_playwright, Page, expect
+import pytest
 
-from pages import homePage
+from pages.homePage import homePage
 
+@pytest.mark.reg
 def test_validate_the_ui_of_home_screen(page: Page):
     page.goto("https://www.amazon.in/")
     page.wait_for_timeout(3000)   
