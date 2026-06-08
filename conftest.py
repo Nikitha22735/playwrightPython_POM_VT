@@ -1,3 +1,4 @@
+import allure
 import pytest
 
 
@@ -20,9 +21,16 @@ def commn():
 #         yield page
 
 
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item):
+    outcome = yield             ## execute teh testcase
+    report = outcome.get_result()
 
-def add(a,b):
-     print(a+b)
-
-
-add = lambda a,b : print(a+b)
+    if report.failed:
+        page = item.funcargs.get("page")
+        if page:
+            allure.attach(
+                page.screenshot(),
+                name= "failedSS",
+                attachment_type=allure.attachment_type.PNG
+            )

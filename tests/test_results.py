@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import sync_playwright, Page, expect
 import pytest
 
@@ -24,7 +25,11 @@ def test_validateAddTocart(page:Page):
     resultspageobj = resultsPage(page)
     beforeCount = resultspageobj.getTheItemsCount()
     resultspageobj.clickOnAddTocart("iPhone 17 Pro")
-    # page.wait_for_timeout(5000)
+    page.wait_for_timeout(5000)
     afterCount = resultspageobj.getTheItemsCount()
-    assert beforeCount < afterCount
+    @allure.step("Validate the items count in cart")
+    def validateTheItemsCount():
+        assert beforeCount == afterCount
+    
+    validateTheItemsCount()
     
