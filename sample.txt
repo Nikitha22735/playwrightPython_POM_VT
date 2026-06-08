@@ -12,3 +12,19 @@ context3: test3
 
 
 pip install -r requirements.txt
+
+
+==========reports================
+
+1. html: pip install pytest-html
+execution ex: pytest -m reg --html=report.html --headed
+opening report: start report.html
+
+2. allure: pip install allure-pytest
+pytest -m reg -n 6 --headed --alluredir=allure-results
+
+op1: allure generate allure-results -o allure-report --clean
+allure open allure-report
+
+op2: allure serve allure-results
+
