@@ -6,6 +6,7 @@ class homePage:
         self.seacrhBox = page.locator("input#twotabsearchtextbox")
         self.searchBtn = page.locator("#nav-search-submit-button")
         self.settingBtn = page.locator("#nav-packard-glow-loc-icon")
+        self.accountsNdList = page.locator("//span[contains(text(),'Account & Lists')]")
 
 
     @allure.step("Validate the visibility of search box")
@@ -29,3 +30,8 @@ class homePage:
     @allure.step("Validate the visibility of setting button")
     def validateTheVisibilityOfSettingBtn(self):
         expect(self.settingBtn).to_be_visible()
+
+
+    @allure.step("Click on accountsNdList button")
+    def clickOnaccountsNdListBtn(self):
+        self.accountsNdList.click()
