@@ -5,3 +5,5 @@ pytest-xdist== 3.8.0
 pytest-order==1.3.0
 pytest-playwright==0.8.0
 playwright==1.60.0
+openpyxl
+dotenv
